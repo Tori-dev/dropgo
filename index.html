@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DropGo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;660;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-gray-900 overflow-x-hidden font-poppins">
+    <style>
+      .font-poppins {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .glassmorphism {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        border-bottom: 1px solid rgba(209, 213, 219, 0.3);
+      }
+    </style>
+
+    <!-- Navbar -->
+    <header class="w-full fixed top-0 left-0 shadow-sm z-50 glassmorphism">
+      <div
+        class="container mx-auto px-4 flex items-center justify-between py-4"
+      >
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold text-blue-600">DropGo</h1>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center space-x-8">
+          <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+          <a href="#" class="text-gray-700 hover:text-blue-600">Services</a>
+          <a href="#" class="text-gray-700 hover:text-blue-600">Pricing</a>
+          <a href="#" class="text-gray-700 hover:text-blue-600"
+            >Track Delivery</a
+          >
+          <a href="#" class="text-gray-700 hover:text-blue-600">About Us</a>
+        </nav>
+
+        <div class="space-x-2 hidden lg:flex z-[999]">
+          <button class="px-12 py-2 rounded-full bg-blue-600 text-white">
+            Sign Up
+          </button>
+
+          <button
+            class="px-12 py-2 rounded-full bg-green-500 text-white z-[999]"
+          >
+            Login
+          </button>
+        </div>
+
+        <!-- Mobile Nav Button -->
+        <button id="menu-btn" class="lg:hidden text-3xl text-gray-700">
+          &#9776;
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div
+        id="mobile-drawer"
+        class="fixed top-0 right-0 h-full w-full max-w-xs bg-white shadow-lg z-50 transition-all duration-300 border-l border-gray-200 p-4 hidden"
+      >
+        <div class="p-6 flex flex-col space-y-6">
+          <button id="close-btn" class="text-2xl self-end">&times;</button>
+          <a href="#" class="text-gray-700 font-semibold">Home</a>
+          <a href="#" class="text-gray-700 font-semibold">Services</a>
+          <a href="#" class="text-gray-700 font-semibold">Pricing</a>
+          <a href="#" class="text-gray-700 font-semibold">Track Delivery</a>
+          <a href="#" class="text-gray-700 font-semibold">About Us</a>
+          <button class="px-4 py-2 rounded-full bg-blue-600 text-white">
+            Sign Up
+          </button>
+          <button class="px-4 py-2 rounded-full bg-green-500 text-white">
+            Login
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[40rem] flex justify-center items-center">
+      <div class="text-center space-y-6">
+        <p
+          class="mb-2 text-gray-400 border border-gray-200 w-fit mx-auto px-10 rounded-full py-1"
+        >
+          Welcome to DropGo
+        </p>
+        <h2 class="text-4xl md:text-5xl font-bold leading-snug">
+          <span class="text-blue-600">Send It.</span> Track It. Chill. <br />
+          Packages on the <span class="text-green-600">Go</span>, <br />
+          Just Like You
+        </h2>
+        <p class="mt-4 text-gray-500">
+          From Your Door to Anywhere — No Cap. Zero Delay. Zero Drama. Just
+          Delivery.
+        </p>
+        <button
+          class="mt-6 px-6 py-3 rounded-full bg-blue-600 text-white font-medium"
+        >
+          Book a Delivery
+        </button>
+
+        <!-- SVG Lines -->
+        <!-- Blue line -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 800 400"
+          class="absolute inset-0 w-full h-full -z-10 hidden lg:block -left-16"
+        >
+          <path
+            id="blue-line-path"
+            d="M 0 150 
+       H 190 
+       Q 200 150, 200 160
+       V 260 
+       Q 200 270, 190 270
+       H 3"
+            fill="none"
+            stroke="rgb(37 99 235)"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="30"
+            height="30"
+            fill="rgb(181, 101, 29)"
+            class="animated-box"
+          />
+        </svg>
+
+        <!-- Green line -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 800 400"
+          class="absolute inset-0 w-full h-full -z-10 hidden lg:block -left-10"
+        >
+          <path
+            id="green-line-path"
+            d="M 0 90 
+       H 120 
+       Q 130 90, 130 100
+       V 310
+       Q 130 320, 140 320
+       H 430
+       Q 440 320, 440 330
+       V 400"
+            fill="none"
+            stroke="rgb(34 197 94)"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="40"
+            height="30"
+            fill="rgb(181, 101, 29)"
+            class="animated-box"
+          />
+        </svg>
+
+        <!-- Right-side blue line -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 800 400"
+          class="absolute inset-0 w-full h-full -z-10 hidden lg:block -top-10"
+        >
+          <path
+            id="right-blue-line-path"
+            d="M 720 0 
+       V 310
+       Q 720 320, 730 320
+       H 850"
+            fill="none"
+            stroke="rgb(37 99 235)"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="40"
+            height="30"
+            fill="rgb(181, 101, 29)"
+            class="animated-box"
+          />
+        </svg>
+
+        <!-- Orange line -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 800 400"
+          class="absolute inset-0 w-full h-full -z-10 hidden lg:block -mr-24"
+        >
+          <path
+            id="orange-line-path"
+            d="M 850 250 
+       H 620 
+       Q 610 250, 610 260
+       V 350
+       Q 610 360, 620 360
+       H 850"
+            fill="none"
+            stroke="hsl(33, 100%, 50%)"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="0"
+            y="0"
+            width="30"
+            height="30"
+            fill="rgb(181, 101, 29)"
+            class="animated-box"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <script>
+      gsap.registerPlugin(MotionPathPlugin);
+
+      gsap.to("#blue-line-path + .animated-box", {
+        duration: 5,
+        ease: "power1.inOut",
+        motionPath: {
+          path: "#blue-line-path",
+          align: "#blue-line-path",
+          autoRotate: true,
+          alignOrigin: [0.5, 0.5],
+        },
+        repeat: -1,
+      });
+
+      gsap.to("#green-line-path + .animated-box", {
+        duration: 7,
+        ease: "power1.inOut",
+        motionPath: {
+          path: "#green-line-path",
+          align: "#green-line-path",
+          autoRotate: true,
+          alignOrigin: [0.5, 0.5],
+        },
+        repeat: -1,
+      });
+
+      gsap.to("#right-blue-line-path + .animated-box", {
+        duration: 6,
+        ease: "power1.inOut",
+        motionPath: {
+          path: "#right-blue-line-path",
+          align: "#right-blue-line-path",
+          autoRotate: true,
+          alignOrigin: [0.5, 0.5],
+        },
+        repeat: -1,
+      });
+
+      gsap.to("#orange-line-path + .animated-box", {
+        duration: 8,
+        ease: "power1.inOut",
+        motionPath: {
+          path: "#orange-line-path",
+          align: "#orange-line-path",
+          autoRotate: true,
+          alignOrigin: [0.5, 0.5],
+        },
+        repeat: -1,
+      });
+    </script>
+  </body>
+</html>
